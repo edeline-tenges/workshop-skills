@@ -82,6 +82,7 @@ Calculate:
 - Gross slot hours from `timeStart` to `timeEnd` in the organisation timezone.
 - Break minutes from shift data: use `slot.breakOverride` when present; otherwise use the parent shift `breakTime`.
 - Paid hours as gross slot hours minus break hours from shift data; cap paid hours at zero. Use paid hours, not gross hours, for cost totals, summary cards, section allocation, role breakdown, and SPLH.
+- Round each individual shift-slot cost to cents before adding costs into totals, section allocation, role breakdown, daily curves, and SPLH labour-cost calculations. For example, when there are 45 included shift-slot costs, calculate `sum(roundedSlotCosts)` rather than `round(sum(rawSlotCosts))`; the workshop reference total is `SGD 4,336.21`.
 
 ### Compensation Type Handling
 
